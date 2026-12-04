@@ -1,5 +1,6 @@
 
 
+
 // ==========================================
 // CONFIGURACION DEL MAPA
 // ==========================================
@@ -56,38 +57,38 @@ basemapOSM.addTo(map);
 
 var iconoColegio = L.icon({
     iconUrl: './svg/colegio.svg',
-    iconSize: [32, 32],
-    iconAnchor: [16, 16]
+    iconSize: [20, 20],
+    iconAnchor: [10, 10]
 });
 
 var iconoComisaria = L.icon({
     iconUrl: './svg/comisaria.svg',
-    iconSize: [32, 32],
-    iconAnchor: [16, 16]
+    iconSize: [20, 20],
+    iconAnchor: [10, 10]
 });
 
 var iconoHospital = L.icon({
     iconUrl: './svg/hospital.svg',
-    iconSize: [32, 32],
-    iconAnchor: [16, 16]
+    iconSize: [20, 20],
+    iconAnchor: [10, 10]
 });
 
 var iconoIndustria = L.icon({
     iconUrl: './svg/industria.svg',
-    iconSize: [32, 32],
-    iconAnchor: [16, 16]
+    iconSize: [20, 20],
+    iconAnchor: [10, 10]
 });
 
 var iconoMercado = L.icon({
     iconUrl: './svg/mercado.svg',
-    iconSize: [32, 32],
-    iconAnchor: [16, 16]
+    iconSize: [20, 20],
+    iconAnchor: [10, 10]
 });
 
 var iconoTransporte = L.icon({
     iconUrl: './svg/transporte.svg',
-    iconSize: [32, 32],
-    iconAnchor: [16, 16]
+    iconSize: [20, 20],
+    iconAnchor: [10, 10]
 });
 
 
