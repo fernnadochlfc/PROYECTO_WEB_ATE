@@ -1,4 +1,5 @@
 
+
 // ==========================================
 // CONFIGURACION DEL MAPA
 // ==========================================
@@ -50,86 +51,76 @@ basemapOSM.addTo(map);
 
 
 // ==========================================
+// ICONOS SVG
+// ==========================================
+
+var iconoColegio = L.icon({
+    iconUrl: './svg/colegio.svg',
+    iconSize: [32, 32],
+    iconAnchor: [16, 16]
+});
+
+var iconoComisaria = L.icon({
+    iconUrl: './svg/comisaria.svg',
+    iconSize: [32, 32],
+    iconAnchor: [16, 16]
+});
+
+var iconoHospital = L.icon({
+    iconUrl: './svg/hospital.svg',
+    iconSize: [32, 32],
+    iconAnchor: [16, 16]
+});
+
+var iconoIndustria = L.icon({
+    iconUrl: './svg/industria.svg',
+    iconSize: [32, 32],
+    iconAnchor: [16, 16]
+});
+
+var iconoMercado = L.icon({
+    iconUrl: './svg/mercado.svg',
+    iconSize: [32, 32],
+    iconAnchor: [16, 16]
+});
+
+var iconoTransporte = L.icon({
+    iconUrl: './svg/transporte.svg',
+    iconSize: [32, 32],
+    iconAnchor: [16, 16]
+});
+
+
+// ==========================================
+// FUNCION PARA CREAR CAPAS GEOJSON
+// ==========================================
+
+function crearCapaPuntos(icono) {
+    return L.geoJSON(null, {
+        pointToLayer: function(feature, latlng) {
+            return L.marker(latlng, {
+                icon: icono
+            });
+        }
+    });
+}
+
+
+// ==========================================
 // CAPAS GEOJSON
 // ==========================================
 
-// COLEGIOS
-var colegios = L.geoJSON(null, {
-    pointToLayer: function(feature, latlng) {
-        return L.circleMarker(latlng, {
-            radius: 6,
-            color: '#ffffff',
-            weight: 1,
-            fillColor: '#e63946',
-            fillOpacity: 0.9
-        });
-    }
-});
+var colegios = crearCapaPuntos(iconoColegio);
 
-// COMISARIAS
-var comisarias = L.geoJSON(null, {
-    pointToLayer: function(feature, latlng) {
-        return L.circleMarker(latlng, {
-            radius: 6,
-            color: '#ffffff',
-            weight: 1,
-            fillColor: '#4361ee',
-            fillOpacity: 0.9
-        });
-    }
-});
+var comisarias = crearCapaPuntos(iconoComisaria);
 
-// HOSPITALES
-var hospitales = L.geoJSON(null, {
-    pointToLayer: function(feature, latlng) {
-        return L.circleMarker(latlng, {
-            radius: 6,
-            color: '#ffffff',
-            weight: 1,
-            fillColor: '#2a9d8f',
-            fillOpacity: 0.9
-        });
-    }
-});
+var hospitales = crearCapaPuntos(iconoHospital);
 
-// INDUSTRIAS
-var industrias = L.geoJSON(null, {
-    pointToLayer: function(feature, latlng) {
-        return L.circleMarker(latlng, {
-            radius: 6,
-            color: '#ffffff',
-            weight: 1,
-            fillColor: '#f4a261',
-            fillOpacity: 0.9
-        });
-    }
-});
+var industrias = crearCapaPuntos(iconoIndustria);
 
-// MERCADOS
-var mercados = L.geoJSON(null, {
-    pointToLayer: function(feature, latlng) {
-        return L.circleMarker(latlng, {
-            radius: 6,
-            color: '#ffffff',
-            weight: 1,
-            fillColor: '#8338ec',
-            fillOpacity: 0.9
-        });
-    }
-});
+var mercados = crearCapaPuntos(iconoMercado);
 
-// PARADEROS DE BUSES
-var paraderodebuses = L.geoJSON(null, {
-    pointToLayer: function(feature, latlng) {
-        return L.circleMarker(latlng, {
-            radius: 6,
-            color: '#ffffff',
-            weight: 1,
-            fillColor: '#ffbe0b',
-            fillOpacity: 0.9
-        });
-    }
-});
+var paraderodebuses = crearCapaPuntos(iconoTransporte);
 
 
 // ==========================================
@@ -205,5 +196,4 @@ L.control.layers(baseMaps, overlayMaps, {
 L.control.scale({
     imperial: false
 }).addTo(map);
-
 
